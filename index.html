@@ -87,18 +87,18 @@
 
       <h3 class="section-label">Lapisan Internal Bumi</h3>
       <div class="layer-explorer">
-        <div class="earth-clickable" aria-label="Pilih lapisan bumi">
-          <button class="earth-part outer-crust active" data-layer="crust" aria-label="Lapisan kerak"></button>
-          <button class="earth-part mantle-part" data-layer="mantle" aria-label="Lapisan mantel"></button>
-          <button class="earth-part outercore-part" data-layer="outer" aria-label="Inti luar"></button>
-          <button class="earth-part innercore-part" data-layer="inner" aria-label="Inti dalam"></button>
+        <div class="earth-static-graphic" role="img" aria-label="Penampang statis empat lapisan bumi">
+          <div class="static-layer static-crust"></div>
+          <div class="static-layer static-mantle"></div>
+          <div class="static-layer static-outer-core"></div>
+          <div class="static-layer static-inner-core"></div>
         </div>
-        <article class="layer-detail" id="layerDetail">
-          <span id="layerTag">Lapisan paling luar</span>
-          <h3 id="layerName">Kerak Bumi</h3>
-          <p id="layerDescription">Lapisan paling luar dan paling tipis yang tersusun atas batuan padat dan relatif kaku.</p>
-          <dl><dt>Komposisi</dt><dd id="layerComposition">Batuan padat</dd></dl>
-        </article>
+        <div class="layer-static-list">
+          <article><h3>Kerak Bumi</h3><p>Lapisan paling luar dan paling tipis, tersusun atas batuan padat dan relatif kaku.</p><small>Komposisi: batuan padat</small></article>
+          <article><h3>Mantel</h3><p>Lapisan paling tebal, terutama batuan silikat; padat, tetapi dapat berdeformasi dan mengalir sangat lambat.</p><small>Komposisi: batuan silikat</small></article>
+          <article><h3>Inti Luar</h3><p>Berwujud cair. Pergerakannya berperan dalam pembentukan medan magnet bumi.</p><small>Komposisi: besi dan nikel</small></article>
+          <article><h3>Inti Dalam</h3><p>Berwujud padat karena tekanan sangat tinggi.</p><small>Komposisi: besi dan nikel</small></article>
+        </div>
       </div>
 
       <h3 class="section-label">Tektonik Lempeng</h3>
@@ -116,17 +116,9 @@
       </div>
 
       <h3 class="section-label">Simulasi Batas Lempeng</h3>
-      <div class="simulation-panel" id="plateSimulation">
-        <div class="sim-controls">
-          <button class="sim-tab active" data-plate="convergent">Konvergen</button>
-          <button class="sim-tab" data-plate="divergent">Divergen</button>
-          <button class="sim-tab" data-plate="transform">Transform</button>
-        </div>
-        <div class="plate-animation" id="plateAnimation">
-          <div class="plate-block block-left"></div><div class="plate-block block-right"></div>
-          <div class="motion-arrow arrow-left">→</div><div class="motion-arrow arrow-right">←</div>
-        </div>
-        <div class="sim-result"><strong id="plateResultTitle">Konvergen</strong><p id="plateResultText">Dua lempeng mendekat, membentuk zona subduksi, palung laut, gunung api, gempa, dan pegunungan.</p></div>
+      <div class="hazardsim-notice">
+        <div><strong>Simulasi gerakan lempeng tidak tersedia di HazardSim.</strong><p>HazardSim menyediakan simulasi dampak gempa, bukan gerakan batas lempeng. Anda dapat membuka simulasi gempa sebagai fenomena yang berkaitan.</p></div>
+        <button class="secondary-button" data-hazard="earthquake">Buka simulasi gempa ↗</button>
       </div>
     </section>
 
@@ -174,6 +166,24 @@
         </article>
       </div>
 
+      <h3 class="section-label" id="hazardsimHeading">Simulasi HazardSim</h3>
+      <div class="hazardsim-panel" id="hazardsimPanel">
+        <div class="hazardsim-toolbar">
+          <label for="hazardSelector">Pilih simulasi</label>
+          <select id="hazardSelector">
+            <option value="earthquake">Gempa bumi</option>
+            <option value="tsunami">Tsunami</option>
+            <option value="volcano">Gunung api</option>
+            <option value="sea-level-rise">Kenaikan permukaan laut</option>
+            <option value="hurricane">Badai</option>
+            <option value="meteor">Meteor</option>
+          </select>
+          <a id="hazardFallback" href="https://hazardsim.com/id/earthquake/" target="_blank" rel="noopener noreferrer">Buka di tab baru ↗</a>
+        </div>
+        <iframe id="hazardsimFrame" title="Simulasi HazardSim: Gempa bumi" src="https://hazardsim.com/id/earthquake/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p class="hazardsim-caption">Jika simulasi tidak tampil di dalam halaman, gunakan tautan “Buka di tab baru”.</p>
+      </div>
+
       <div class="content-grid">
         <article class="content-card">
           <span class="eyebrow">Gempa</span><h3>Hiposentrum & Episentrum</h3>
@@ -190,14 +200,9 @@
         </article>
       </div>
 
-      <h3 class="section-label">Visualisasi Gelombang P, S, dan Permukaan</h3>
-      <div class="wave-sim">
-        <canvas id="waveCanvas" width="900" height="220"></canvas>
-        <div class="sim-controls centered">
-          <button class="sim-tab active" data-wave-sim="P">Gelombang P</button>
-          <button class="sim-tab" data-wave-sim="S">Gelombang S</button>
-          <button class="sim-tab" data-wave-sim="L">Permukaan</button>
-        </div>
+      <div class="hazardsim-notice">
+        <div><strong>Gelombang P, S, dan permukaan dibahas sebagai materi.</strong><p>HazardSim tidak menyediakan visualisasi khusus jenis gelombang seismik. Simulasi gempa di atas digunakan untuk mengeksplorasi dampak gempa, bukan rambatan masing-masing gelombang.</p></div>
+        <button class="secondary-button" data-hazard="earthquake">Lihat simulasi gempa ↗</button>
       </div>
 
       <h3 class="section-label">Skala Gempa</h3>
@@ -215,7 +220,9 @@
 
       <h3 class="section-label">Gunung Api dan Vulkanisme</h3>
       <div class="volcano-layout">
-        <div class="volcano-diagram"><div class="magma">MAGMA</div><div class="vent"></div><div class="volcano-cone"></div><div class="ash ash1"></div><div class="ash ash2"></div></div>
+        <div class="volcano-diagram" role="img" aria-label="Ilustrasi statis penampang gunung api">
+          <div class="magma">MAGMA</div><div class="vent"></div><div class="volcano-cone"></div><div class="ash ash1"></div><div class="ash ash2"></div>
+        </div>
         <article class="content-card">
           <h3>Proses pembentukan</h3>
           <ol class="process-list">
@@ -223,6 +230,8 @@
             <li><span>3</span>Peleburan parsial</li><li><span>4</span>Pembentukan magma</li>
             <li><span>5</span>Magma naik melalui kepundan</li><li><span>6</span>Erupsi membentuk gunung api</li>
           </ol>
+          <p>Gunung api merupakan bagian dari dinamika bumi; proses di atas diringkas sebagai materi, bukan animasi simulasi.</p>
+          <button class="secondary-button" data-hazard="volcano">Buka simulasi gunung api ↗</button>
         </article>
       </div>
       <div class="volcano-types">
@@ -238,24 +247,18 @@
       </div>
 
       <h3 class="section-label">Simulasi Tsunami</h3>
-      <div class="tsunami-sim">
-        <div class="ocean" id="oceanStage"><div class="seabed"></div><div class="island"></div><div class="wave-line"></div></div>
-        <div class="sim-controls">
-          <button class="sim-action" data-tsunami="start">Mulai</button>
-          <button class="sim-action" data-tsunami="pause">Jeda</button>
-          <button class="sim-action" data-tsunami="reset">Ulangi</button>
-        </div>
-        <p id="tsunamiStep" class="sim-caption">1. Gangguan dasar laut memicu perpindahan massa air.</p>
+      <div class="hazardsim-notice">
+        <div><strong>Jelajahi simulasi tsunami dari HazardSim.</strong><p>Tsunami dapat terjadi ketika gangguan di dasar laut memindahkan massa air dalam jumlah besar.</p></div>
+        <button class="secondary-button" data-hazard="tsunami">Buka simulasi tsunami ↗</button>
       </div>
 
       <h3 class="section-label">Tanah Longsor</h3>
-      <div class="landslide-sim">
-        <div class="slope" id="slopeStage"><div class="rain"></div><div class="soil-block"></div><div class="trees">♣ ♣ ♣</div></div>
+      <div class="landslide-content">
         <article class="content-card">
           <h3>Proses & mitigasi</h3>
           <p>Hujan atau gempa melemahkan lereng, kestabilannya menurun, lalu material bergerak menuju bagian lebih rendah.</p>
-          <button class="primary-button small" id="landslideStart">Mulai Simulasi</button>
           <ul class="check-list"><li>Menjaga vegetasi</li><li>Membuat drainase</li><li>Menghindari daerah rawan</li><li>Memperkuat lereng</li></ul>
+          <p><strong>Catatan:</strong> HazardSim tidak menyediakan simulasi khusus tanah longsor.</p>
         </article>
       </div>
 
@@ -329,11 +332,10 @@
         </div>
         <article id="locationDetail"><strong>Pilih lokasi</strong><p>Tekan nama lokasi untuk melihat dampaknya.</p></article>
       </div>
-      <h3 class="section-label">Animasi Mekanisme Likuefaksi</h3>
-      <div class="liquefaction-sim">
-        <div class="soil-column" id="soilColumn"><div class="water"></div><div class="grains"></div></div>
-        <div class="liq-stage"><strong id="liqStageTitle">1. Tanah jenuh air</strong><p id="liqStageText">Butiran tanah saling menopang sementara air mengisi ruang antarbutir.</p></div>
-        <div class="sim-controls"><button class="sim-action" id="liqPrev">Kembali</button><button class="sim-action" id="liqNext">Lanjut</button><button class="sim-action" id="liqReset">Ulangi</button></div>
+      <h3 class="section-label">Likuefaksi dan Simulasi</h3>
+      <div class="hazardsim-notice">
+        <div><strong>HazardSim tidak menyediakan simulasi khusus likuefaksi.</strong><p>Likuefaksi Palu tetap dijelaskan melalui studi kasus dan peta lokasi. Simulasi gempa HazardSim dapat digunakan untuk mempelajari dampak gempa secara umum, bukan untuk merekonstruksi likuefaksi Palu.</p></div>
+        <button class="secondary-button" data-hazard="earthquake">Buka simulasi gempa ↗</button>
       </div>
       <h3 class="section-label">Mitigasi Risiko Likuefaksi</h3>
       <div class="mitigation-grid">

@@ -1,10 +1,3 @@
-const layerData = {
-  crust: {tag:"Lapisan paling luar", name:"Kerak Bumi", desc:"Lapisan paling luar dan paling tipis. Tersusun atas batuan padat dan relatif kaku.", comp:"Batuan padat"},
-  mantle: {tag:"Lapisan paling tebal", name:"Mantel", desc:"Lapisan paling tebal yang tersusun terutama atas batuan silikat. Umumnya padat, tetapi dapat mengalami deformasi dan mengalir sangat lambat.", comp:"Batuan silikat"},
-  outer: {tag:"Inti luar", name:"Inti Luar", desc:"Berwujud cair dan terutama tersusun atas besi dan nikel. Pergerakannya berperan dalam pembentukan medan magnet bumi.", comp:"Besi dan nikel cair"},
-  inner: {tag:"Inti dalam", name:"Inti Dalam", desc:"Berwujud padat dan terutama tersusun atas besi dan nikel. Tekanan sangat tinggi mempertahankan kondisi padatnya.", comp:"Besi dan nikel padat"}
-};
-
 document.querySelectorAll("[data-go]").forEach(button => {
   button.addEventListener("click", () => {
     const id = button.dataset.go;
@@ -34,35 +27,6 @@ document.querySelector(".menu-button").addEventListener("click", event => {
 document.querySelector(".back-top").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
 window.addEventListener("scroll", () => document.querySelector(".back-top").classList.toggle("show", window.scrollY > 500));
 
-document.querySelectorAll("[data-layer]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-layer]").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    const data = layerData[button.dataset.layer];
-    document.getElementById("layerTag").textContent = data.tag;
-    document.getElementById("layerName").textContent = data.name;
-    document.getElementById("layerDescription").textContent = data.desc;
-    document.getElementById("layerComposition").textContent = data.comp;
-  });
-});
-
-const plateResults = {
-  convergent: {title:"Konvergen", text:"Dua lempeng mendekat, membentuk zona subduksi, palung laut, gunung api, gempa, dan pegunungan.", className:"convergent"},
-  divergent: {title:"Divergen", text:"Dua lempeng bergerak menjauh sehingga terbentuk kerak baru, punggung tengah samudra, aktivitas vulkanik, dan gempa dangkal.", className:"divergent"},
-  transform: {title:"Transform", text:"Lempeng bergerak mendatar melewati satu sama lain, membentuk aktivitas patahan dan akumulasi tegangan yang dapat menghasilkan gempa.", className:"transform"}
-};
-document.querySelectorAll("[data-plate]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-plate]").forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    const data = plateResults[button.dataset.plate];
-    const animation = document.getElementById("plateAnimation");
-    animation.className = "plate-animation " + data.className;
-    document.getElementById("plateResultTitle").textContent = data.title;
-    document.getElementById("plateResultText").textContent = data.text;
-  });
-});
-
 document.querySelectorAll(".phenomenon-card").forEach(card => {
   card.addEventListener("click", () => {
     const detail = document.getElementById("phenomenonDetail");
@@ -77,59 +41,32 @@ document.querySelectorAll(".wave-button").forEach(button => {
   });
 });
 
-const canvas = document.getElementById("waveCanvas");
-const ctx = canvas.getContext("2d");
-let waveType = "P", waveFrame = 0;
-function drawWave() {
-  const w = canvas.width, h = canvas.height;
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle="#082b46"; ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle="rgba(255,255,255,.12)";
-  for(let x=0;x<w;x+=60){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
-  ctx.strokeStyle="#69b8dc"; ctx.lineWidth=5; ctx.beginPath();
-  for(let x=0;x<w;x++){
-    let y=h/2;
-    if(waveType==="P") y += Math.sin((x-waveFrame)/18)*22;
-    if(waveType==="S") y += Math.sin((x-waveFrame)/26)*46;
-    if(waveType==="L") y += Math.sin((x-waveFrame)/35)*Math.sin(x/80)*55;
-    x===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+const hazardRoutes = {
+  earthquake: "earthquake",
+  tsunami: "tsunami",
+  volcano: "volcano",
+  "sea-level-rise": "sea-level-rise",
+  hurricane: "hurricane",
+  meteor: "meteor"
+};
+const hazardSelector = document.getElementById("hazardSelector");
+const hazardsimFrame = document.getElementById("hazardsimFrame");
+const hazardFallback = document.getElementById("hazardFallback");
+function selectHazard(hazard, shouldScroll = false) {
+  if (!Object.prototype.hasOwnProperty.call(hazardRoutes, hazard)) return;
+  const url = `https://hazardsim.com/id/${hazardRoutes[hazard]}/`;
+  hazardSelector.value = hazard;
+  hazardsimFrame.src = url;
+  hazardsimFrame.title = `Simulasi HazardSim: ${hazardSelector.selectedOptions[0].textContent}`;
+  hazardFallback.href = url;
+  if (shouldScroll) {
+    document.querySelector('#sideNav [data-go="phenomena"]').click();
+    window.setTimeout(() => document.getElementById("hazardsimPanel").scrollIntoView({behavior:"smooth"}), 50);
   }
-  ctx.stroke();
-  ctx.fillStyle="#f6a62d";ctx.beginPath();ctx.arc((waveFrame%w),h/2,7,0,Math.PI*2);ctx.fill();
-  waveFrame += 3;
-  requestAnimationFrame(drawWave);
 }
-drawWave();
-document.querySelectorAll("[data-wave-sim]").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll("[data-wave-sim]").forEach(item => item.classList.remove("active"));
-    button.classList.add("active"); waveType=button.dataset.waveSim;
-  });
-});
-
-let tsunamiTimer, tsunamiStepIndex=0;
-const tsunamiSteps=[
-"1. Gangguan dasar laut memicu perpindahan massa air.",
-"2. Massa air bergerak secara tiba-tiba dan gelombang menyebar.",
-"3. Gelombang melintasi laut dengan amplitudo rendah.",
-"4. Gelombang mendekati pantai dan kedalaman laut berkurang.",
-"5. Gelombang meninggi ketika memasuki perairan dangkal.",
-"6. Gelombang mencapai daratan."
-];
-document.querySelectorAll("[data-tsunami]").forEach(button => {
-  button.addEventListener("click", () => {
-    const stage=document.querySelector(".tsunami-sim"), action=button.dataset.tsunami;
-    if(action==="start"){
-      stage.classList.remove("paused");stage.classList.add("running");clearInterval(tsunamiTimer);tsunamiStepIndex=0;
-      tsunamiTimer=setInterval(()=>{tsunamiStepIndex=(tsunamiStepIndex+1)%tsunamiSteps.length;document.getElementById("tsunamiStep").textContent=tsunamiSteps[tsunamiStepIndex];},1400);
-    }else if(action==="pause"){clearInterval(tsunamiTimer);stage.classList.add("paused")}
-    else{clearInterval(tsunamiTimer);stage.classList.remove("running","paused");tsunamiStepIndex=0;document.getElementById("tsunamiStep").textContent=tsunamiSteps[0]}
-  });
-});
-
-document.getElementById("landslideStart").addEventListener("click", () => {
-  document.getElementById("slopeStage").classList.remove("active");
-  requestAnimationFrame(()=>document.getElementById("slopeStage").classList.add("active"));
+hazardSelector.addEventListener("change", () => selectHazard(hazardSelector.value));
+document.querySelectorAll("[data-hazard]").forEach(button => {
+  button.addEventListener("click", () => selectHazard(button.dataset.hazard, true));
 });
 
 const resilienceData={
@@ -164,24 +101,6 @@ document.querySelectorAll("[data-location]").forEach(button=>{
     document.getElementById("locationDetail").innerHTML=`<strong>${title}</strong><p>${text}</p>`;
   });
 });
-
-const liqStages=[
-{title:"1. Tanah jenuh air",text:"Butiran tanah saling menopang dan air mengisi ruang antarbutir.",className:""},
-{title:"2. Guncangan gempa",text:"Getaran menyebabkan butiran bergerak dan tekanan air pori meningkat.",className:"shake"},
-{title:"3. Tegangan efektif turun",text:"Tekanan air pori mengurangi gaya antarbutir tanah.",className:"shake"},
-{title:"4. Deformasi besar",text:"Tanah kehilangan kekuatan geser dan berubah seperti lumpur.",className:"flow"},
-{title:"5. Dampak",text:"Tanah mengalami penurunan atau pergeseran yang merusak bangunan.",className:"flow"}
-];
-let liqIndex=0;
-function renderLiq(){
-  const data=liqStages[liqIndex],column=document.getElementById("soilColumn");
-  column.className="soil-column "+data.className;
-  document.getElementById("liqStageTitle").textContent=data.title;
-  document.getElementById("liqStageText").textContent=data.text;
-}
-document.getElementById("liqPrev").addEventListener("click",()=>{liqIndex=Math.max(0,liqIndex-1);renderLiq()});
-document.getElementById("liqNext").addEventListener("click",()=>{liqIndex=Math.min(liqStages.length-1,liqIndex+1);renderLiq()});
-document.getElementById("liqReset").addEventListener("click",()=>{liqIndex=0;renderLiq()});
 
 document.querySelectorAll(".eval-tab").forEach(tab=>{
   tab.addEventListener("click",()=>{
