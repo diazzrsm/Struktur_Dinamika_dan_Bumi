@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082b46">
+  <title>Struktur dan Dinamika Bumi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-go="home" aria-label="Ke beranda">
+      <span class="brand-mark">◎</span>
+      <span><strong>Bumi</strong><small>Belajar Geologi</small></span>
+    </button>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <button data-go="structure">Struktur</button>
+      <button data-go="phenomena">Fenomena</button>
+      <button data-go="resilience">Ketahanan</button>
+      <button data-go="palu">Palu</button>
+      <button data-go="evaluate">Evaluasi</button>
+    </nav>
+    <button class="menu-button" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </header>
+
+  <aside class="sidebar" aria-label="Daftar materi">
+    <div class="progress-card">
+      <span>Progress belajar</span>
+      <strong id="progressText">0%</strong>
+      <div class="progress-track"><span id="progressBar"></span></div>
+    </div>
+    <nav id="sideNav">
+      <button class="active" data-go="home"><span>01</span> Beranda</button>
+      <button data-go="structure"><span>02</span> Struktur Bumi</button>
+      <button data-go="phenomena"><span>03</span> Fenomena Geologi</button>
+      <button data-go="life"><span>04</span> Dinamika & Kehidupan</button>
+      <button data-go="resilience"><span>05</span> Ketahanan Masyarakat</button>
+      <button data-go="sdgs"><span>06</span> Dinamika & SDGs</button>
+      <button data-go="palu"><span>07</span> Studi Kasus Palu</button>
+      <button data-go="evaluate"><span>08</span> Evaluasi & Glosarium</button>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">GEOGRAFI • SMA</span>
+          <h1>STRUKTUR DAN<br><em>DINAMIKA BUMI</em></h1>
+          <p>Memahami fenomena geologi dan membangun ketahanan masyarakat</p>
+          <button class="primary-button" data-go="structure">Mulai Pembelajaran <span>→</span></button>
+        </div>
+        <div class="earth-stage" aria-label="Ilustrasi struktur internal bumi">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="earth-cutaway">
+            <div class="earth-layer crust"></div>
+            <div class="earth-layer mantle"></div>
+            <div class="earth-layer outer-core"></div>
+            <div class="earth-layer inner-core"></div>
+          </div>
+          <span class="earth-note note-crust">Kerak</span>
+          <span class="earth-note note-mantle">Mantel</span>
+          <span class="earth-note note-core">Inti</span>
+        </div>
+      </div>
+      <div class="objectives">
+        <article><span>01</span><h3>Mengenal Lapisan Bumi</h3><p>Memahami struktur dari kerak hingga inti bumi.</p></article>
+        <article><span>02</span><h3>Menganalisis Fenomena</h3><p>Mengkaji gempa, gunung api, tsunami, dan longsor.</p></article>
+        <article><span>03</span><h3>Membangun Ketangguhan</h3><p>Menerapkan mitigasi dan kesiapsiagaan bencana.</p></article>
+      </div>
+    </section>
+
+    <section id="structure" class="page">
+      <div class="page-heading">
+        <span class="chapter">BAB 02</span>
+        <h2>Struktur Bumi</h2>
+        <p>Bumi terus berubah karena panas internal menggerakkan material dan aktivitas tektonik.</p>
+      </div>
+      <div class="info-banner">
+        <div class="banner-icon">⌁</div>
+        <div><strong>Dinamika bumi</strong><p>Perubahan struktur dan permukaan bumi akibat proses geologi, baik secara lambat maupun tiba-tiba.</p></div>
+      </div>
+
+      <h3 class="section-label">Lapisan Internal Bumi</h3>
+      <div class="layer-explorer">
+        <div class="earth-clickable" aria-label="Pilih lapisan bumi">
+          <button class="earth-part outer-crust active" data-layer="crust" aria-label="Lapisan kerak"></button>
+          <button class="earth-part mantle-part" data-layer="mantle" aria-label="Lapisan mantel"></button>
+          <button class="earth-part outercore-part" data-layer="outer" aria-label="Inti luar"></button>
+          <button class="earth-part innercore-part" data-layer="inner" aria-label="Inti dalam"></button>
+        </div>
+        <article class="layer-detail" id="layerDetail">
+          <span id="layerTag">Lapisan paling luar</span>
+          <h3 id="layerName">Kerak Bumi</h3>
+          <p id="layerDescription">Lapisan paling luar dan paling tipis yang tersusun atas batuan padat dan relatif kaku.</p>
+          <dl><dt>Komposisi</dt><dd id="layerComposition">Batuan padat</dd></dl>
+        </article>
+      </div>
+
+      <h3 class="section-label">Tektonik Lempeng</h3>
+      <div class="two-column">
+        <article class="content-card">
+          <h3>Apa itu lempeng tektonik?</h3>
+          <p>Lempeng tektonik adalah bagian <strong>litosfer</strong> yang terdiri atas kerak bumi dan bagian atas mantel. Bentuk dan ukurannya berbeda-beda, dan pergerakannya berlangsung sangat lambat di atas mantel.</p>
+        </article>
+        <div class="plate-map" aria-label="Ilustrasi lempeng tektonik dunia">
+          <span class="plate p1">N. AMERIKA</span><span class="plate p2">PASIFIK</span>
+          <span class="plate p3">N. AMERIKA</span><span class="plate p4">AFRIKA</span>
+          <span class="plate p5">EURASIA</span><span class="plate p6">INDIA-AUSTRALIA</span>
+          <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        </div>
+      </div>
+
+      <h3 class="section-label">Simulasi Batas Lempeng</h3>
+      <div class="simulation-panel" id="plateSimulation">
+        <div class="sim-controls">
+          <button class="sim-tab active" data-plate="convergent">Konvergen</button>
+          <button class="sim-tab" data-plate="divergent">Divergen</button>
+          <button class="sim-tab" data-plate="transform">Transform</button>
+        </div>
+        <div class="plate-animation" id="plateAnimation">
+          <div class="plate-block block-left"></div><div class="plate-block block-right"></div>
+          <div class="motion-arrow arrow-left">→</div><div class="motion-arrow arrow-right">←</div>
+        </div>
+        <div class="sim-result"><strong id="plateResultTitle">Konvergen</strong><p id="plateResultText">Dua lempeng mendekat, membentuk zona subduksi, palung laut, gunung api, gempa, dan pegunungan.</p></div>
+      </div>
+    </section>
+
+    <section id="phenomena" class="page">
+      <div class="page-heading">
+        <span class="chapter">BAB 03</span>
+        <h2>Fenomena Geologi</h2>
+        <p>Pergerakan lempeng menghasilkan beragam aktivitas geologi di permukaan bumi.</p>
+      </div>
+      <div class="phenomenon-grid">
+        <article class="phenomenon-card" data-detail="Gempa terjadi ketika energi yang terakumulasi pada batuan dilepaskan secara tiba-tiba. Energi merambat sebagai gelombang seismik."><span class="phenomenon-icon">〰</span><h3>Gempa Bumi</h3><p>Pelepasan energi dari dalam bumi.</p></article>
+        <article class="phenomenon-card" data-detail="Vulkanisme adalah aktivitas magma dan material vulkanik yang bergerak dari bagian dalam bumi menuju permukaan."><span class="phenomenon-icon">▲</span><h3>Gunung Api</h3><p>Aktivitas magma dan erupsi.</p></article>
+        <article class="phenomenon-card" data-detail="Tsunami terjadi setelah gangguan tiba-tiba pada dasar laut menyebabkan perpindahan massa air dalam jumlah besar."><span class="phenomenon-icon">≋</span><h3>Tsunami</h3><p>Gelombang akibat gangguan laut.</p></article>
+        <article class="phenomenon-card" data-detail="Tanah longsor adalah pergerakan massa tanah, batuan, atau material lereng menuju bagian yang lebih rendah akibat gravitasi."><span class="phenomenon-icon">⌄</span><h3>Tanah Longsor</h3><p>Pergerakan material lereng.</p></article>
+      </div>
+      <div id="phenomenonDetail" class="detail-toast" aria-live="polite"></div>
+
+      <h3 class="section-label">Video Fenomena</h3>
+      <div class="media-learning-grid">
+        <article class="video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/44Sd3c_ajDg"
+              title="Mengapa Indonesia Sering Mengalami Gempa Bumi?"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+          </div>
+          <div class="media-card-copy">
+            <span class="eyebrow">VIDEO PEMBELAJARAN</span>
+            <h3>Mengapa Indonesia Sering Mengalami Gempa Bumi?</h3>
+            <p>Simak video untuk mengenal kaitan kondisi tektonik Indonesia dengan kejadian gempa bumi.</p>
+            <a class="text-link" href="https://youtu.be/44Sd3c_ajDg?si=9jByX1k_1B7zSQNr" target="_blank" rel="noopener noreferrer">Tonton di YouTube <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="exploration-card">
+          <div class="exploration-art" aria-hidden="true"><span class="exploration-orbit"></span><span class="exploration-earth">◉</span><span class="exploration-pulse"></span></div>
+          <div class="media-card-copy">
+            <span class="eyebrow">EKSPLORASI INTERAKTIF</span>
+            <h3>Simulasi Dampak Bencana Alam</h3>
+            <p>Jelajahi simulasi interaktif untuk melihat gambaran dampak berbagai bencana alam.</p>
+            <a class="primary-button small external-button" href="https://hazardsim.com/id/" target="_blank" rel="noopener noreferrer">Buka HazardSim <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <article class="content-card">
+          <span class="eyebrow">Gempa</span><h3>Hiposentrum & Episentrum</h3>
+          <p><strong>Hiposentrum</strong> adalah titik di dalam bumi tempat energi pertama kali dilepaskan. <strong>Episentrum</strong> adalah titik di permukaan tepat di atas hiposentrum.</p>
+          <div class="quake-diagram">
+            <div class="surface"></div><div class="epicenter">Episentrum</div><div class="hypocenter">Hiposentrum</div>
+          </div>
+        </article>
+        <article class="content-card">
+          <span class="eyebrow">Gelombang Seismik</span><h3>Tiga Jenis Gelombang</h3>
+          <div class="wave-row"><button class="wave-button active" data-wave="P">P</button><div><strong>Gelombang Primer</strong><small>Tiba pertama; dapat merambat melalui padat dan fluida.</small></div></div>
+          <div class="wave-row"><button class="wave-button" data-wave="S">S</button><div><strong>Gelombang Sekunder</strong><small>Tiba setelah P; tidak merambat melalui fluida.</small></div></div>
+          <div class="wave-row"><button class="wave-button" data-wave="L">L</button><div><strong>Gelombang Permukaan</strong><small>Datang terakhir; guncangan kuat dan kerusakan besar.</small></div></div>
+        </article>
+      </div>
+
+      <h3 class="section-label">Visualisasi Gelombang P, S, dan Permukaan</h3>
+      <div class="wave-sim">
+        <canvas id="waveCanvas" width="900" height="220"></canvas>
+        <div class="sim-controls centered">
+          <button class="sim-tab active" data-wave-sim="P">Gelombang P</button>
+          <button class="sim-tab" data-wave-sim="S">Gelombang S</button>
+          <button class="sim-tab" data-wave-sim="L">Permukaan</button>
+        </div>
+      </div>
+
+      <h3 class="section-label">Skala Gempa</h3>
+      <div class="scale-table">
+        <article><strong>Magnitudo</strong><p>Ukuran gempa berdasarkan energi yang dilepaskan di sumber gempa.</p></article>
+        <article><strong>Moment Magnitude (Mw)</strong><p>Skala modern untuk memperkirakan ukuran gempa berdasarkan mekanisme sumbernya.</p></article>
+        <article><strong>Intensitas MMI</strong><p>Kekuatan guncangan dan dampaknya di lokasi tertentu, digunakan BMKG.</p></article>
+      </div>
+      <div class="mmi-scale">
+        <div><b>I–II</b><span>Tidak atau sangat sedikit terasa</span></div>
+        <div><b>III–V</b><span>Terasa oleh masyarakat</span></div>
+        <div><b>VI–VIII</b><span>Kerusakan mulai terjadi</span></div>
+        <div><b>IX–XII</b><span>Kerusakan sangat berat hingga ekstrem</span></div>
+      </div>
+
+      <h3 class="section-label">Gunung Api dan Vulkanisme</h3>
+      <div class="volcano-layout">
+        <div class="volcano-diagram"><div class="magma">MAGMA</div><div class="vent"></div><div class="volcano-cone"></div><div class="ash ash1"></div><div class="ash ash2"></div></div>
+        <article class="content-card">
+          <h3>Proses pembentukan</h3>
+          <ol class="process-list">
+            <li><span>1</span>Subduksi lempeng samudra</li><li><span>2</span>Pelepasan air ke mantel</li>
+            <li><span>3</span>Peleburan parsial</li><li><span>4</span>Pembentukan magma</li>
+            <li><span>5</span>Magma naik melalui kepundan</li><li><span>6</span>Erupsi membentuk gunung api</li>
+          </ol>
+        </article>
+      </div>
+      <div class="volcano-types">
+        <article><span>◭</span><h3>Stratovolcano</h3><p>Kerucut tinggi dan curam dari lapisan lava, abu, serta material piroklastik. Contoh: Merapi, Kelud, Ruang, Fuji.</p></article>
+        <article><span>◒</span><h3>Shield Volcano</h3><p>Lebar dengan lereng landai dan lava basaltik yang mengalir luas. Contoh: Mauna Loa dan Kilauea.</p></article>
+        <article><span>▲</span><h3>Cinder Cone</h3><p>Relatif kecil, terbentuk dari skoria, abu, dan fragmen batuan. Contoh: Parícutin.</p></article>
+        <article><span>◉</span><h3>Lava Dome</h3><p>Lava sangat kental menumpuk di sekitar ventilasi dan dapat menjadi tidak stabil.</p></article>
+      </div>
+
+      <div class="impact-grid">
+        <article><h3>Dampak Positif Vulkanisme</h3><ul><li>Tanah menjadi subur</li><li>Menghasilkan energi panas bumi</li><li>Membentuk bentang alam wisata</li></ul></article>
+        <article><h3>Dampak Negatif Vulkanisme</h3><ul><li>Lava dan awan panas merusak wilayah</li><li>Abu mengganggu kesehatan dan transportasi</li><li>Gas vulkanik berbahaya</li></ul></article>
+      </div>
+
+      <h3 class="section-label">Simulasi Tsunami</h3>
+      <div class="tsunami-sim">
+        <div class="ocean" id="oceanStage"><div class="seabed"></div><div class="island"></div><div class="wave-line"></div></div>
+        <div class="sim-controls">
+          <button class="sim-action" data-tsunami="start">Mulai</button>
+          <button class="sim-action" data-tsunami="pause">Jeda</button>
+          <button class="sim-action" data-tsunami="reset">Ulangi</button>
+        </div>
+        <p id="tsunamiStep" class="sim-caption">1. Gangguan dasar laut memicu perpindahan massa air.</p>
+      </div>
+
+      <h3 class="section-label">Tanah Longsor</h3>
+      <div class="landslide-sim">
+        <div class="slope" id="slopeStage"><div class="rain"></div><div class="soil-block"></div><div class="trees">♣ ♣ ♣</div></div>
+        <article class="content-card">
+          <h3>Proses & mitigasi</h3>
+          <p>Hujan atau gempa melemahkan lereng, kestabilannya menurun, lalu material bergerak menuju bagian lebih rendah.</p>
+          <button class="primary-button small" id="landslideStart">Mulai Simulasi</button>
+          <ul class="check-list"><li>Menjaga vegetasi</li><li>Membuat drainase</li><li>Menghindari daerah rawan</li><li>Memperkuat lereng</li></ul>
+        </article>
+      </div>
+
+      <h3 class="section-label">Patahan dan Deformasi Kerak</h3>
+      <div class="fault-diagram">
+        <div class="fault-block block-a"></div><div class="fault-line"></div><div class="fault-block block-b"></div>
+        <p><strong>Deformasi</strong> adalah perubahan bentuk, posisi, atau struktur batuan akibat gaya tektonik. <strong>Patahan (sesar)</strong> terbentuk ketika batuan mengalami rekahan dan pergeseran. Pergeseran tiba-tiba melepas energi sebagai gelombang seismik.</p>
+      </div>
+    </section>
+
+    <section id="life" class="page">
+      <div class="page-heading"><span class="chapter">BAB 04</span><h2>Dinamika Bumi dan Kehidupan</h2><p>Dinamika geologi membentuk habitat, sumber daya, serta bentang alam.</p></div>
+      <div class="life-grid">
+        <article><span>◆</span><h3>Sumber daya alam</h3><p>Magma menghasilkan mineral logam, sedimentasi membentuk batu bara dan minyak bumi, serta aktivitas vulkanik menghasilkan tanah kaya unsur mineral.</p></article>
+        <article><span>♨</span><h3>Vulkanisme</h3><p>Menjadikan tanah pertanian produktif, menyediakan energi panas bumi, dan menjadi kawasan wisata geologi.</p></article>
+        <article><span>⌂</span><h3>Bentang alam</h3><p>Pengangkatan kerak, erosi, dan sedimentasi membentuk pegunungan, lembah, dataran, pantai, dan kawasan karst.</p></article>
+      </div>
+      <div class="two-column">
+        <article class="content-card"><h3>Pengaruh terhadap kehidupan</h3><p>Dinamika bumi memengaruhi persebaran makhluk hidup, terbentuknya habitat baru, perubahan ekosistem, perkembangan peradaban, serta adaptasi dan evolusi organisme.</p></article>
+        <article class="content-card"><h3>Perpindahan benua</h3><p>Perubahan posisi benua dapat memisahkan populasi organisme sehingga wilayah yang dahulu terhubung memiliki pola persebaran spesies yang berbeda.</p></article>
+      </div>
+    </section>
+
+    <section id="resilience" class="page">
+      <div class="page-heading"><span class="chapter">BAB 05</span><h2>Ketahanan Masyarakat</h2><p><em>Community resilience</em> adalah kemampuan komunitas memahami risiko, menghadapi, beradaptasi, dan pulih setelah bencana.</p></div>
+      <div class="resilience-diagram" id="resilienceDiagram">
+        <div class="resilience-center">Ketahanan<br><strong>Masyarakat</strong></div>
+        <button data-resilience="social" class="r-node node-social">Sosial</button>
+        <button data-resilience="economic" class="r-node node-economic">Ekonomi</button>
+        <button data-resilience="infra" class="r-node node-infra">Infrastruktur</button>
+        <button data-resilience="institution" class="r-node node-institution">Kelembagaan</button>
+      </div>
+      <article class="resilience-detail" id="resilienceDetail"><strong>Komponen Sosial</strong><p>Kerja sama, komunikasi, dan gotong royong membantu masyarakat mengenali bahaya dan bertindak bersama.</p></article>
+      <div class="paradigm">
+        <article><span>SEBELUMNYA</span><h3>Disaster Response</h3><p>Berfokus pada tindakan setelah bencana terjadi.</p></article>
+        <div class="paradigm-arrow">→</div>
+        <article class="highlight"><span>SAAT INI</span><h3>Disaster Risk Reduction</h3><p>Menekankan pengurangan risiko sebelum bencana melalui pemetaan, edukasi, dan perencanaan.</p></article>
+      </div>
+      <div class="phase-grid">
+        <article><h3>Sebelum</h3><ul><li>Pemetaan risiko</li><li>Edukasi kebencanaan</li><li>Rencana evakuasi</li></ul></article>
+        <article><h3>Saat</h3><ul><li>Penyelamatan</li><li>Evakuasi</li><li>Komunikasi darurat</li></ul></article>
+        <article><h3>Sesudah</h3><ul><li>Pemulihan kehidupan</li><li>Pembangunan aman</li></ul></article>
+      </div>
+    </section>
+
+    <section id="sdgs" class="page">
+      <div class="page-heading"><span class="chapter">BAB 06</span><h2>Dinamika Bumi dan SDGs</h2><p>Pengetahuan geologi mendukung pembangunan tangguh terhadap bencana.</p></div>
+      <div class="sdg-grid">
+        <button class="sdg-card sdg1" data-sdg="1"><b>1</b><span>Tanpa<br>Kemiskinan</span></button>
+        <button class="sdg-card sdg11" data-sdg="11"><b>11</b><span>Kota dan Permukiman<br>Berkelanjutan</span></button>
+        <button class="sdg-card sdg13" data-sdg="13"><b>13</b><span>Penanganan Perubahan<br>Iklim</span></button>
+        <button class="sdg-card sdg15" data-sdg="15"><b>15</b><span>Ekosistem<br>Daratan</span></button>
+      </div>
+      <article class="sdg-detail" id="sdgDetail"><span>SDG 11</span><h3>Kota dan Permukiman Berkelanjutan</h3><p>Peta bahaya, penilaian risiko, penataan ruang, dan permukiman tangguh mendukung Target 11.b mengenai pengelolaan risiko bencana secara holistik.</p></article>
+    </section>
+
+    <section id="palu" class="page">
+      <div class="page-heading palu-heading"><span class="chapter">BAB 07 • STUDI KASUS</span><h2>Gempa dan Likuefaksi Palu 2018</h2><p>Satu gempa tektonik dapat memicu rangkaian bahaya yang saling berkaitan.</p></div>
+      <div class="palu-overview">
+        <article><strong>Sesar Palu-Koro</strong><p>Sumber tektonik regional yang berperan dalam gempa.</p></article>
+        <div class="palu-link">Gempa → Tsunami • Gerakan tanah • Likuefaksi</div>
+      </div>
+      <h3 class="section-label">Peta Lokasi Likuefaksi</h3>
+      <div class="palu-map">
+        <div class="map-land">
+          <button class="location loc-petobo" data-location="Petobo: aliran tanah besar menyebabkan kerusakan kawasan permukiman.">Petobo</button>
+          <button class="location loc-balaroa" data-location="Balaroa: deformasi dan pergerakan tanah terjadi pada kawasan hunian.">Balaroa</button>
+          <button class="location loc-jono" data-location="Jono Oge: likuefaksi disertai pergerakan tanah dalam skala besar.">Jono Oge</button>
+          <button class="location loc-lolu" data-location="Lolu mengalami dampak likuefaksi dan kerusakan permukiman.">Lolu</button>
+          <button class="location loc-sibalaya" data-location="Sibalaya mengalami likuefaksi dan deformasi tanah.">Sibalaya</button>
+        </div>
+        <article id="locationDetail"><strong>Pilih lokasi</strong><p>Tekan nama lokasi untuk melihat dampaknya.</p></article>
+      </div>
+      <h3 class="section-label">Animasi Mekanisme Likuefaksi</h3>
+      <div class="liquefaction-sim">
+        <div class="soil-column" id="soilColumn"><div class="water"></div><div class="grains"></div></div>
+        <div class="liq-stage"><strong id="liqStageTitle">1. Tanah jenuh air</strong><p id="liqStageText">Butiran tanah saling menopang sementara air mengisi ruang antarbutir.</p></div>
+        <div class="sim-controls"><button class="sim-action" id="liqPrev">Kembali</button><button class="sim-action" id="liqNext">Lanjut</button><button class="sim-action" id="liqReset">Ulangi</button></div>
+      </div>
+      <h3 class="section-label">Mitigasi Risiko Likuefaksi</h3>
+      <div class="mitigation-grid">
+        <article><b>01</b><h3>Identifikasi geologi</h3><p>Pelajari kondisi geologi, hidrogeologi, dan geoteknik.</p></article>
+        <article><b>02</b><h3>Pemetaan risiko</h3><p>Tentukan wilayah berpotensi mengalami likuefaksi.</p></article>
+        <article><b>03</b><h3>Penataan ruang</h3><p>Batasi atau sesuaikan penggunaan lahan rawan.</p></article>
+        <article><b>04</b><h3>Relokasi aman</h3><p>Pemulihan dapat disertai relokasi ke lokasi lebih aman.</p></article>
+        <article><b>05</b><h3>Kesiapsiagaan</h3><p>Dukung edukasi dan penyampaian informasi risiko kepada masyarakat.</p></article>
+      </div>
+    </section>
+
+    <section id="evaluate" class="page">
+      <div class="page-heading"><span class="chapter">BAB 08</span><h2>Evaluasi & Glosarium</h2><p>Uji pemahaman dan cocokkan istilah penting geologi.</p></div>
+      <div class="eval-tabs">
+        <button class="eval-tab active" data-eval="quiz">Kuis</button>
+        <button class="eval-tab" data-eval="matching">Pencocokan Istilah</button>
+        <button class="eval-tab" data-eval="glossary">Kamus Geologi</button>
+      </div>
+      <div id="quizPanel" class="eval-panel active">
+        <div class="quiz-progress"><span id="quizCounter">Soal 1 dari 20</span><div><span id="quizProgress"></span></div></div>
+        <article class="quiz-card">
+          <h3 id="quizQuestion"></h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizExplanation" class="quiz-explanation" aria-live="polite"></div>
+          <button id="quizNext" class="primary-button small" disabled>Soal berikutnya</button>
+        </article>
+        <div id="quizResult" class="quiz-result" hidden></div>
+      </div>
+      <div id="matchingPanel" class="eval-panel">
+        <p class="panel-intro">Pilih istilah, lalu pilih pengertian yang tepat.</p>
+        <div class="matching-game" id="matchingGame"></div>
+        <div class="matching-status" id="matchingStatus"></div>
+        <button id="matchingReset" class="secondary-button">Acak ulang</button>
+      </div>
+      <div id="glossaryPanel" class="eval-panel">
+        <div class="search-box"><span>⌕</span><input id="glossarySearch" type="search" placeholder="Cari istilah geologi..." aria-label="Cari istilah"></div>
+        <div id="glossaryList" class="glossary-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-top" aria-label="Kembali ke atas">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
